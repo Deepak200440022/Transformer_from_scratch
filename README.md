@@ -11,34 +11,7 @@ A from-scratch encoder–decoder Transformer trained on the JESC corpus to trans
 The model is a standard encoder–decoder Transformer, implemented module by module in
 `model.py` (no `nn.Transformer` shortcuts):
 
-```mermaid
-flowchart LR
-    subgraph enc ["Encoder (× N blocks)"]
-        direction TB
-        E_IN["Source tokens"] --> E_EMB["Token embedding<br/>(× √d_model)"]
-        E_EMB --> E_PE["+ Sinusoidal<br/>positional encoding"]
-        E_PE --> E_MHA["Masked<br/>multi-head<br/>self-attention"]
-        E_MHA --> E_FF["Feed forward<br/>(d_model → d_ff → d_model)"]
-        E_MHA -. "residual + pre-norm" .-> E_MHA
-        E_FF -. "residual + pre-norm" .-> E_FF
-    end
-
-    subgraph dec ["Decoder (× N blocks)"]
-        direction TB
-        D_IN["Target tokens<br/>(shifted right)"] --> D_EMB["Token embedding<br/>(× √d_model)"]
-        D_EMB --> D_PE["+ Sinusoidal<br/>positional encoding"]
-        D_PE --> D_MHA1["Masked<br/>multi-head<br/>self-attention"]
-        D_MHA1 --> D_XATT["Multi-head<br/>cross-attention"]
-        D_XATT --> D_FF2["Feed forward<br/>(d_model → d_ff → d_model)"]
-        D_MHA1 -. "residual + pre-norm" .-> D_MHA1
-        D_XATT -. "residual + pre-norm" .-> D_XATT
-        D_FF2 -. "residual + pre-norm" .-> D_FF2
-    end
-
-    E_PE --> D_XATT
-    D_FF2 --> PROJ["Linear projection<br/>+ log-softmax"]
-    PROJ --> OUT["Token log-probabilities"]
-```
+![Encoder-decoder Transformer architecture](docs/architecture.png)
 
 Each sublayer is wrapped in a pre-norm residual connection
 (`x + dropout(sublayer(LayerNorm(x)))`); the encoder and decoder stacks end with a
