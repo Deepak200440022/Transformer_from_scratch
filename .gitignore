@@ -1,0 +1,12 @@
+weights/
+runs/
+*.pt
+*.pth
+.venv/
+__pycache__/
+*.pyc
+jesc_*.jsonl
+*.jsonl
+.ipynb_checkpoints/
+.DS_Store
+jesc/
