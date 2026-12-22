@@ -230,11 +230,7 @@ TensorBoard logging exists but is commented out; install `tensorboard` and re-en
 
 ## Weights
 
-Status: not released yet. A release bundle (`model_final.pt` — bare state dict with
-optimizer state stripped, ~319 MB, plus tokenizers, `model.py`, `config.json` and a
-standalone `inference.py`) is prepared locally for upload.
-
-<!-- TODO: link to Hugging Face repo, or "not released" -->
+Model weights: [huggingface.co/DeepakSharmaAI/jesc-ja-en-transformer](https://huggingface.co/DeepakSharmaAI/jesc-ja-en-transformer)
 
 Full checkpoints in `weights/` are ~1 GB each because they include optimizer state. Only
 the final-epoch checkpoint is kept. To strip a checkpoint down to a bare model:
