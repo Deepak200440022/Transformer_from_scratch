@@ -91,8 +91,11 @@ That script deduplicates by Japanese source, splits off a 2000-sentence test set
 (seed 42), and writes both files. At training time, `get_ds` carves a further
 2000-sentence validation split out of the train file (seed 42).
 
-- Dataset license: see the [official JESC page](https://nlp.stanford.edu/projects/jesc/) and the HF dataset card.
-<!-- TODO: verify dataset license -->
+Dataset license: the [official JESC page](https://nlp.stanford.edu/projects/jesc/) and the HF
+dataset card both say only "a Creative Commons (CC) license" without naming the variant.
+The HF mirror's metadata tags it `cc-by-4.0`, while third-party cards citing JESC claim
+CC-BY-SA-4.0 — so treat the exact license as unconfirmed and check the official page and
+HF dataset card before redistributing.
 
 ## Training setup
 
@@ -104,8 +107,8 @@ That script deduplicates by Japanese source, splits off a 2000-sentence test set
 | Precision | bf16 autocast + TF32 matmul/cudnn |
 | Dataloader | 8 workers, `pin_memory`, `persistent_workers`, `prefetch_factor=4` |
 | Epochs (config) | 30 |
-| Epochs trained | <!-- TODO: fill in actual epochs completed --> |
-| Hardware | <!-- TODO --> |
+| Epochs trained | 30 |
+| Hardware | Single NVIDIA GPU (cloud) |
 
 After training, a test pass over 500 samples is run automatically.
 
@@ -256,9 +259,11 @@ model.load_state_dict(torch.load("model.pt", map_location="cpu"))
 
 ## Credits and license
 
-Built following a Transformer-from-scratch tutorial
-<!-- TODO: name the tutorial/author -->, then extended with beam search, a standalone
-test pipeline, pre-tokenized caching, and the training optimizations above.
+Built following Umar Jamil's
+["Coding a Transformer from scratch on PyTorch, with full explanation, training and inference"](https://www.youtube.com/watch?v=ISNdQcPhsts)
+(2023; companion code: [hkproj/pytorch-transformer](https://github.com/hkproj/pytorch-transformer)),
+then extended with beam search, a standalone test pipeline, pre-tokenized caching, and
+the training optimizations above.
 
 Architecture follows ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) —
 Ashish Vaswani et al., 2017.
