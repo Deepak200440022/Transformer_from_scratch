@@ -11,7 +11,9 @@ A from-scratch encoder–decoder Transformer trained on the JESC corpus to trans
 The model is a standard encoder–decoder Transformer, implemented module by module in
 `model.py` (no `nn.Transformer` shortcuts):
 
-![Encoder-decoder Transformer architecture](docs/architecture.png)
+![Encoder-decoder Transformer architecture](docs/architecture.webp)
+
+*Diagram: GeeksforGeeks*
 
 Each sublayer is wrapped in a pre-norm residual connection
 (`x + dropout(sublayer(LayerNorm(x)))`); the encoder and decoder stacks end with a
