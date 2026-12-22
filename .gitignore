@@ -9,4 +9,5 @@ jesc_*.jsonl
 *.jsonl
 .ipynb_checkpoints/
 .DS_Store
+hf_upload/
 jesc/

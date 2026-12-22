@@ -201,6 +201,10 @@ Test (loads `weights/model_29.pt`, beam size 3, full 2000-sentence test set; the
 python test.py
 ```
 
+> Note: `test.py` builds the checkpoint path from `config.py` as `weights/model_29.pt`.
+> My final checkpoint on disk is currently named `model_29.ptrom` — rename it to
+> `model_29.pt` (or adjust the path) before running `test.py`.
+
 Resume from a checkpoint: set `"preload"` in `config.py` to the epoch string, e.g.
 `"preload": "29"`, then run `python train.py` again — model weights, optimizer state
 and the global step are restored from `weights/model_29.pt`.
@@ -226,10 +230,14 @@ TensorBoard logging exists but is commented out; install `tensorboard` and re-en
 
 ## Weights
 
+Status: not released yet. A release bundle (`model_final.pt` — bare state dict with
+optimizer state stripped, ~319 MB, plus tokenizers, `model.py`, `config.json` and a
+standalone `inference.py`) is prepared locally for upload.
+
 <!-- TODO: link to Hugging Face repo, or "not released" -->
 
-Checkpoints in `weights/` are ~1 GB each because they include optimizer state. To strip
-it down to a bare model:
+Full checkpoints in `weights/` are ~1 GB each because they include optimizer state. Only
+the final-epoch checkpoint is kept. To strip a checkpoint down to a bare model:
 
 ```python
 import torch
