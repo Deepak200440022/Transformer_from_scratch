@@ -1,0 +1,6 @@
+# Core training dependencies (matches .venv versions)
+torch>=2.15.0
+datasets>=5.2.0
+tokenizers==0.22.2
+torchmetrics>=1.9.0
+tqdm>=4.70.0
